@@ -59,7 +59,9 @@ SoraFactory::SoraFactory(
       [openh264,
        &env](webrtc::PeerConnectionFactoryDependencies& dependencies) {
         // 通常の AudioMixer を使うと use_audio_device が false のとき、音声のループは全て止まってしまうので自前の AudioMixer を使う
-        dependencies.audio_mixer = dependencies.worker_thread->BlockingCall(
+        // libwebrtc m159 で PeerConnectionFactoryDependencies::worker_thread が削除され、
+        // network thread が worker thread を兼ねるようになったため network thread で生成する
+        dependencies.audio_mixer = dependencies.network_thread->BlockingCall(
             [&env]() { return DummyAudioMixer::Create(env); });
       };
   context_ = sora::SoraClientContext::Create(context_config);
