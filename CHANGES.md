@@ -45,6 +45,9 @@
   - Sora C++ SDK が libwebrtc `m159.8154.0.0` でビルドされるようになったため、libwebrtc のバージョンも `m159.8154.0.0` に上げる
   - libwebrtc の `PeerConnectionFactoryDependencies::worker_thread` 削除に追随し、ダミーの AudioMixer を network thread で生成するようにする
   - @voluntas
+- [UPDATE] Sora C++ SDK のバージョンを `2026.3.0-canary.14` に上げる
+  - Sora C++ SDK が libwebrtc `m160.8195.0.1` でビルドされるようになったため、libwebrtc のバージョンも `m160.8195.0.1` に上げる
+  - @voluntas
 
 ### misc
 
